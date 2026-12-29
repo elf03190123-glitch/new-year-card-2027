@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 새해 인사 카드 · 링크 만들기</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--fz:16px;--ink:#1d2430;--sub:#6a7280;--line:#e4e0d8;--accent:#b3262b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--fz)}
+body{background:#f7f4ee;color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif}
+button,input,textarea{font-family:inherit;font-size:1rem}
+header{position:sticky;top:0;z-index:5;background:#1d2430;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+header h1{font-size:1rem;font-weight:700}
+.fs{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(30px,auto);border:1px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);flex:none}
+.fs button{background:transparent;border:0;padding:0 9px;min-height:30px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;color:#cfd5de;cursor:pointer}
+.fs button+button{border-left:1px solid rgba(255,255,255,.18)}
+.fs button[aria-pressed="true"]{background:#fff;color:#1d2430}
+main{max-width:46rem;margin:0 auto;padding:1.2rem 16px 3rem}
+h2{font-size:1.05rem;margin:1.6rem 0 .7rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.8rem}
+.c{display:flex;gap:.8rem;align-items:center;background:#fff;border:2px solid var(--line);border-radius:.9rem;padding:.8rem;cursor:pointer;text-align:left;color:inherit;width:100%}
+.c[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(179,38,43,.12)}
+.c .ic{flex:none;width:3rem;height:3rem;border-radius:.7rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.c b{display:block;font-size:.98rem}
+.c small{display:block;font-size:.78rem;color:var(--sub);margin-top:.15rem;line-height:1.4}
+.form{background:#fff;border:1px solid var(--line);border-radius:.9rem;padding:1rem}
+.row{display:grid;grid-template-columns:6.5rem 1fr;gap:.6rem;align-items:start;margin-bottom:.8rem}
+.row label{font-weight:700;font-size:.9rem;padding-top:.55rem}
+.row input,.row textarea{width:100%;border:1px solid #cfc9bd;border-radius:.55rem;padding:.55rem .7rem;background:#fffdf9}
+.row textarea{min-height:5.5rem;resize:vertical;line-height:1.6}
+.row .help{font-size:.75rem;color:var(--sub);margin-top:.3rem}
+.out{display:flex;gap:.5rem;align-items:stretch;margin-top:.4rem}
+.out input{flex:1;min-width:0;border:1px solid #cfc9bd;border-radius:.55rem;padding:.55rem .7rem;background:#f3f0ea;font-size:.85rem}
+.btn{border:0;border-radius:.55rem;padding:.55rem 1rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.sec{background:#e9e4da;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.ok{font-size:.8rem;color:#1f7a4d;margin-top:.4rem;min-height:1.2em}
+.hide{display:none}
+footer{text-align:center;font-size:.75rem;color:var(--sub);padding:1rem}
+@media (max-width:520px){.row{grid-template-columns:1fr}.row label{padding-top:0}}
+</style>
+</head>
+<body>
+<header><h1>2027 새해 인사 카드</h1><div class="fs" id="fs" role="group" aria-label="글자 크기"></div></header>
+<main>
+  <h2>1. 카드 고르기</h2>
+  <div class="cards" id="cards"></div>
+
+  <h2>2. 받는 분과 문구</h2>
+  <div class="form">
+    <div class="row"><label for="to">받는 분</label><div><input id="to" placeholder="예: 김민수 대표님" maxlength="30"><div class="help">카드에 「○○께」로 들어갑니다. 비우면 「소중한 분께」.</div></div></div>
+    <div class="row"><label for="msg">인사 문구</label><div><textarea id="msg" maxlength="400" placeholder="비우면 카드에 맞는 기본 문구가 들어갑니다."></textarea><div class="help" id="defmsg"></div></div></div>
+    <div class="row hide" id="srow"><label for="s">여권 도장</label><div><input id="s" placeholder="예: 첫 만남, 부산 출장, 하와이 팸투어" maxlength="120"><div class="help">쉼표로 나눠 최대 6개. 비우면 기본 도장 6개.</div></div></div>
+    <div class="row"><label>보낼 링크</label><div>
+      <div class="out"><input id="link" readonly aria-label="만들어진 링크"><button class="btn pri" id="copy" type="button">복사</button><a class="btn sec" id="open" target="_blank" rel="noopener">열어 보기</a></div>
+      <div class="ok" id="ok"></div>
+    </div></div>
+  </div>
+</main>
+<footer>박은정 드림</footer>
+<script>
+(function(){
+  var FZ=['14px','16px','18px','20px','23px'],GZ=[11,13,15,17,19],fz=1,el=document.getElementById('fs');
+  try{var s=parseInt(localStorage.getItem('nyc-fs'),10);if(s>=0&&s<5)fz=s;}catch(e){}
+  function draw(){document.documentElement.style.setProperty('--fz',FZ[fz]);
+    el.innerHTML=GZ.map(function(g,i){return '<button type="button" data-i="'+i+'" style="font-size:'+g+'px" aria-pressed="'+(i===fz)+'" aria-label="글자 크기 '+(i+1)+'단계">가</button>';}).join('');}
+  el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;fz=+b.getAttribute('data-i');try{localStorage.setItem('nyc-fs',fz);}catch(_){}draw();});
+  draw();
+})();
+(function(){
+  var C=[
+    {f:'boarding',ic:'✈️',bg:'#e3e9f5',n:'2027행 탑승권',d:'2027년도 탑승하기 → 비행기가 해돋이로',m:'2026년 한 해 함께해 주셔서 진심으로 감사합니다. 2027년 정미년에도 가시는 길마다 순항하시고…'},
+    {f:'pouch',ic:'🧧',bg:'#f8e1e1',n:'정미년 복주머니',d:'눌러서 열면 덕담 운세 뽑기',m:'새해 복 많이 받으세요! 2027년에도 웃을 일 가득하시길 바라요.'},
+    {f:'scratch',ic:'✨',bg:'#f6efd6',n:'긁는 새해 카드',d:'금박을 긁으면 인사말이',m:'올 한 해 정말 고마웠어요. 2027년엔 더 많이 웃고, 더 멀리 떠나요!…'},
+    {f:'sunrise',ic:'🌅',bg:'#fbe6d6',n:'첫 해돋이',d:'위로 밀어 해를 띄우는 격식 있는 인사',m:'지난 한 해 베풀어 주신 마음에 깊이 감사드립니다. 붉은 해처럼 힘차게 떠오르는 2027년…'},
+    {f:'passport',ic:'🛂',bg:'#e6e0f0',n:'새해 여권',d:'2026 도장 + 2027 입국 허가',m:'2026년, 함께한 모든 순간이 고마웠어요. 2027년에도 좋은 여정 함께해요!…'}
+  ];
+  var cur=0,box=document.getElementById('cards'),$=function(id){return document.getElementById(id);};
+  box.innerHTML=C.map(function(c,i){return '<button class="c" type="button" data-i="'+i+'"><span class="ic" style="background:'+c.bg+'">'+c.ic+'</span><span><b>'+c.n+'</b><small>'+c.d+'</small></span></button>';}).join('');
+  box.addEventListener('click',function(e){var b=e.target.closest('.c');if(!b)return;cur=+b.getAttribute('data-i');upd();});
+  function upd(){
+    [].forEach.call(box.children,function(b,i){b.setAttribute('aria-pressed',i===cur);});
+    var c=C[cur];$('defmsg').textContent='기본 문구: '+c.m;$('srow').classList.toggle('hide',c.f!=='passport');
+    var u=new URL(c.f+'.html',location.href),to=$('to').value.trim(),m=$('msg').value.trim(),s=$('s').value.trim();
+    // 이름·문구는 # 뒤에 넣는다: # 뒤는 서버로 보내지지 않고 받는 분 휴대폰 안에서만 읽힘
+    var h=new URLSearchParams();if(to)h.set('to',to);if(m)h.set('msg',m);if(s&&c.f==='passport')h.set('s',s);
+    u.search='';u.hash=h.toString();
+    $('link').value=u.href;$('open').href=u.href;$('ok').textContent='';
+  }
+  ['to','msg','s'].forEach(function(id){$(id).addEventListener('input',upd);});
+  $('copy').addEventListener('click',function(){
+    var v=$('link').value;
+    function done(){$('ok').textContent='복사했습니다. 카톡 대화창에 붙여 넣으세요.';}
+    if(navigator.clipboard)navigator.clipboard.writeText(v).then(done,function(){$('link').select();document.execCommand('copy');done();});
+    else{$('link').select();document.execCommand('copy');done();}
+  });
+  upd();
+})();
+</script>
+</body>
+</html>

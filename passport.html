@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 새해 여권 · 새해 인사</title>
+<meta name="description" content="2026년 함께한 순간의 도장과 2027년 입국 허가 도장이 담긴 새해 여권입니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elf03190123-glitch.github.io/new-year-card-2027/passport.html">
+<meta property="og:image" content="https://elf03190123-glitch.github.io/new-year-card-2027/og/passport.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
+<meta property="og:title" content="2027 새해 여권이 발급되었습니다 🛂">
+<meta property="og:description" content="여권을 펼쳐 2027년 입국 도장을 받아 보세요. — 박은정 드림">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Gowun+Batang:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--fz:16px;--gold:#e3c27a;--cover:#6b1a2b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--fz)}
+body{background:#1d2a38;color:#fff;font-family:'Noto Sans KR',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+.stage{position:relative;max-width:480px;min-height:100svh;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 30%,#3c5670 0%,#24384c 55%,#152230 100%)}
+.stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);pointer-events:none}
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 4px;font-size:.78rem;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.6rem 18px 22px}
+.book{position:relative;width:100%;max-width:20rem;min-height:28rem;perspective:1600px}
+.cover{position:absolute;inset:0;z-index:3;border-radius:.6rem 1rem 1rem .6rem;background:radial-gradient(circle at 30% 20%,#86243a,var(--cover) 55%,#4d1120);box-shadow:inset 6px 0 0 rgba(0,0,0,.25),0 22px 40px rgba(0,0,0,.45);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.2rem 1.2rem 1.6rem;text-align:center;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity .4s ease .7s;cursor:pointer;border:0;font-family:inherit;width:100%}
+.cover .t1{font-family:'Gowun Batang',serif;font-size:1.5rem;font-weight:700;letter-spacing:.06em}
+.cover .t2{font-size:.85rem;letter-spacing:.5em;margin-top:.3rem;padding-left:.5em}
+.emb{width:8.5rem;height:8.5rem}
+.cover .t3{font-size:.78rem;letter-spacing:.18em;line-height:1.7}
+.cover .open{display:inline-block;margin-top:.9rem;border:1px solid var(--gold);border-radius:999px;padding:.5rem 1.2rem;font-size:.9rem;font-weight:700;letter-spacing:.02em;animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{background:rgba(227,194,122,.18)}}
+.stage.open .cover{transform:rotateY(-110deg);opacity:0;pointer-events:none}
+.pages{position:relative;min-height:28rem;border-radius:.6rem 1rem 1rem .6rem;background:#f5efe0;color:#2c3440;box-shadow:inset 6px 0 0 rgba(0,0,0,.06),0 22px 40px rgba(0,0,0,.45);overflow:hidden;
+  background-image:repeating-linear-gradient(0deg,rgba(80,110,140,.05) 0 1px,transparent 1px 12px),radial-gradient(circle at 50% 50%,rgba(107,26,43,.05) 0 7rem,transparent 7rem)}
+.page{display:none;padding:1.2rem 1.15rem 1.1rem;min-height:28rem;flex-direction:column}
+.page.on{display:flex;animation:turn .55s cubic-bezier(.2,.8,.2,1)}
+.page.back.on{animation-name:turnb}
+@keyframes turn{from{opacity:0;transform:translateX(2.5rem) rotateY(-12deg)}}
+@keyframes turnb{from{opacity:0;transform:translateX(-2.5rem) rotateY(12deg)}}
+.ph{display:flex;justify-content:space-between;font-size:.62rem;letter-spacing:.14em;color:#7b6a55;font-weight:700;border-bottom:1px solid #ddd2bb;padding-bottom:.5rem}
+.idrow{display:flex;gap:.9rem;margin-top:1rem}
+.photo{flex:none;width:6rem;height:7.5rem;border-radius:.4rem;background:linear-gradient(180deg,#dfe8ef,#c9d6e0);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:1px solid #c5ccd3}
+.photo svg{width:90%;height:auto}
+.fields{flex:1;display:grid;gap:.5rem;align-content:start}
+.fd span{display:block;font-size:.58rem;letter-spacing:.06em;color:#8a7d6b}
+.fd b{display:block;font-size:.95rem;font-weight:700;word-break:keep-all;line-height:1.3}
+.fd.lg b{font-size:1.15rem}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.9rem}
+.mrz{margin-top:auto;font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:#4a5260;background:rgba(255,255,255,.55);border-radius:.3rem;padding:.5rem .55rem;line-height:1.5;word-break:break-all}
+.ptitle{font-family:'Gowun Batang',serif;font-size:1.15rem;font-weight:700;margin-top:.9rem}
+.psub{font-size:.75rem;color:#7b6a55;margin-top:.2rem}
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:.8rem .6rem;margin-top:.9rem;flex:1;align-content:center}
+.stamp{justify-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1.15;border:3px double currentColor;opacity:0;transform:scale(1.8);padding:.4rem;word-break:keep-all}
+.stamp small{display:block;font-size:.55rem;font-weight:700;letter-spacing:.12em;margin-top:.2rem}
+.stamp.c{width:6.4rem;height:6.4rem;border-radius:50%;font-size:.88rem}
+.stamp.r{width:7.2rem;min-height:4.6rem;border-radius:.5rem;font-size:.88rem}
+.stamp.o{width:7rem;height:5rem;border-radius:50%;font-size:.85rem}
+.page.on .stamp{animation:thump .45s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes thump{to{opacity:.85;transform:scale(1) rotate(var(--rot))}}
+.visa{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.slot{width:11rem;height:11rem;border:2px dashed #cbbd9f;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#a8987b;font-size:.8rem;margin:.6rem 0;position:relative}
+.big{position:absolute;inset:-.4rem;border-radius:50%;border:4px solid #c0262d;color:#c0262d;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:scale(2.6) rotate(-30deg);font-weight:900;pointer-events:none;background:radial-gradient(circle,transparent 62%,rgba(192,38,45,.06) 63%)}
+.big::before{content:"";position:absolute;inset:.45rem;border-radius:50%;border:1.5px solid #c0262d}
+.big .a{font-size:.62rem;letter-spacing:.3em}
+.big .b{font-size:1.4rem;letter-spacing:.02em;margin:.15rem 0}
+.big .c{font-size:1.05rem;font-family:'Gowun Batang',serif}
+.big .d{font-size:.6rem;letter-spacing:.14em;margin-top:.2rem}
+.stamped .big{animation:slam .5s cubic-bezier(.5,0,.6,1.5) forwards}
+@keyframes slam{to{opacity:.9;transform:scale(1) rotate(-12deg)}}
+.stamped .slot{animation:jolt .3s ease .38s;color:transparent;border-color:transparent}
+@keyframes jolt{30%{transform:translateY(3px)}60%{transform:translateY(-2px)}}
+.stampbtn{border:0;background:#c0262d;color:#fff;border-radius:.7rem;padding:.75rem 1.2rem;font-size:.95rem;font-weight:700;box-shadow:0 5px 0 #8a1a1f}
+.stampbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a1a1f}
+.stamped .stampbtn{display:none}
+.vmsg{display:none;font-family:'Gowun Batang',serif;margin-top:.4rem}
+.stamped .vmsg{display:block;animation:fade .8s ease .5s both}
+@keyframes fade{from{opacity:0;transform:translateY(.8rem)}}
+.vmsg .to{font-size:.95rem;color:#7b6a55}
+.vmsg .body{font-size:.98rem;line-height:1.8;margin-top:.4rem;word-break:keep-all;color:#2c3440}
+.vmsg .sign{font-weight:700;margin-top:.5rem}
+.nav{display:none;align-items:center;justify-content:space-between;width:100%;max-width:20rem;margin-top:1rem}
+.stage.open .nav{display:flex}
+.nav button{border:1px solid rgba(227,194,122,.6);background:rgba(0,0,0,.15);color:#f6e6c0;border-radius:999px;padding:.5rem 1rem;font-size:.88rem;font-weight:700;min-width:5.2rem}
+.nav button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:.4rem}
+.dots i{width:.5rem;height:.5rem;border-radius:50%;background:rgba(255,255,255,.3)}
+.dots i.on{background:var(--gold)}
+.foot{position:relative;z-index:2;text-align:center;font-size:.68rem;letter-spacing:.1em;color:rgba(246,230,192,.5);padding:0 0 16px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="top"><span>NEW YEAR PASSPORT</span></div>
+  <main class="wrap">
+    <div class="book">
+      <button class="cover" id="cover" type="button" aria-label="여권 펼치기">
+        <div><div class="t1">새해 여권</div><div class="t2">PASSPORT</div></div>
+        <svg class="emb" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#e3c27a" stroke-width="2"/>
+          <circle cx="60" cy="60" r="49" fill="none" stroke="#e3c27a" stroke-width="1" stroke-dasharray="2 4"/>
+          <g fill="none" stroke="#e3c27a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M38 64c-6-1-8-8-3-11-3-5 2-10 7-8 2-5 9-6 12-2 4-3 10-2 12 2 5-1 9 4 7 8 5 2 4 9-1 10 1 5-4 9-9 7-3 4-9 4-12 1-4 3-10 1-10-3-4 0-6-2-3-4z"/>
+            <path d="M74 52c4-4 11-3 13 2 1 4-1 8-5 9"/>
+            <circle cx="82" cy="55" r="1" fill="#e3c27a"/>
+            <path d="M44 74v9M54 76v9M66 76v9M76 74v9"/>
+            <path d="M78 48c2-4 7-4 8-1"/>
+          </g>
+          <text x="60" y="104" text-anchor="middle" font-size="11" font-family="'Gowun Batang',serif" fill="#e3c27a" font-weight="700">丁未 2027</text>
+        </svg>
+        <div><div class="t3">2026 → 2027<br>함께 가는 새해</div><span class="open">여권 펼치기 ›</span></div>
+      </button>
+
+      <div class="pages" aria-live="polite">
+        <section class="page on" data-pg="0">
+          <div class="ph"><span>신원 정보 · PERSONAL DATA</span><span>1 / 3</span></div>
+          <div class="idrow">
+            <div class="photo"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#fff" stroke="#6b5a48" stroke-width="2"><path d="M20 80c-8-2-9-12-2-16-3-8 5-14 11-10 3-7 13-8 17-2 6-4 15-2 17 4 7-1 12 6 9 12 6 3 5 12-1 13 1 7-6 12-12 9-4 5-12 5-16 1-6 4-14 1-14-5-6 0-8-3-5-6z"/></g><g fill="none" stroke="#6b5a48" stroke-width="2.4" stroke-linecap="round"><path d="M60 48c5-6 15-4 17 3 1 6-2 11-7 12"/></g><circle cx="70" cy="52" r="1.8" fill="#6b5a48"/><path d="M30 88v10M45 90v10M58 90v10M72 88v10" stroke="#6b5a48" stroke-width="3" stroke-linecap="round"/></svg></div>
+            <div class="fields">
+              <div class="fd lg"><span>성명 / NAME</span><b data-to>소중한 분</b></div>
+              <div class="fd"><span>국적 / NATIONALITY</span><b>좋은 인연</b></div>
+              <div class="fd"><span>여권 종류 / TYPE</span><b>평생 복수 여권</b></div>
+            </div>
+          </div>
+          <div class="more">
+            <div class="fd"><span>발급일 / DATE OF ISSUE</span><b>2026.12.31</b></div>
+            <div class="fd"><span>기간 만료일 / EXPIRY</span><b>없음</b></div>
+            <div class="fd"><span>발급 / AUTHORITY</span><b>박은정</b></div>
+            <div class="fd"><span>여권 번호 / NO.</span><b>HNY2027</b></div>
+          </div>
+          <div class="mrz">P&lt;&lt;HAPPY&lt;NEW&lt;YEAR&lt;&lt;2027&lt;&lt;&lt;&lt;&lt;&lt;<br>HNY2027&lt;0THANK&lt;YOU&lt;FOR&lt;2026&lt;&lt;&lt;</div>
+        </section>
+
+        <section class="page" data-pg="1">
+          <div class="ph"><span>사증 · VISAS</span><span>2 / 3</span></div>
+          <div class="ptitle">2026 함께한 순간들</div>
+          <div class="psub">올해 우리 여권에 찍힌 도장이에요</div>
+          <div class="stamps" id="stamps"></div>
+        </section>
+
+        <section class="page" data-pg="2" id="visa">
+          <div class="ph"><span>입국 심사 · IMMIGRATION</span><span>3 / 3</span></div>
+          <div class="ptitle">2027 입국 심사</div>
+          <div class="psub">다음 여정도 함께 떠나요</div>
+          <div class="visa">
+            <div class="slot">도장 찍는 곳
+              <div class="big"><span class="a">IMMIGRATION</span><span class="b">APPROVED</span><span class="c">입국 허가</span><span class="d">2027.01.01 · 丁未年</span></div>
+            </div>
+            <button class="stampbtn" id="stampbtn" type="button">🛂 입국 도장 받기</button>
+            <div class="vmsg">
+              <p class="to"><span data-to>소중한 분</span>께</p>
+              <p class="body" data-msg>2026년, 함께한 모든 순간이 고마웠어요.<br>2027년에도 좋은 여정 함께해요!<br>건강하고 행복한 새해 보내세요.</p>
+              <p class="sign">박은정 드림</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="nav">
+      <button id="prev" type="button">‹ 이전</button>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+      <button id="next" type="button">다음 ›</button>
+    </div>
+  </main>
+  <div class="foot">HAPPY NEW YEAR 2027 · 박은정 드림</div>
+</div>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.hash.slice(1)||location.search),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
+  if(to){document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=to;});document.title=to+'께 · '+document.title;}
+  if(msg)document.querySelectorAll('[data-msg]').forEach(function(e){e.textContent=msg;e.style.whiteSpace='pre-line';});
+})();
+
+(function(){
+  /* 도장 문구: ?s=첫 만남,부산 출장,... (최대 6개) */
+  var q=new URLSearchParams(location.hash.slice(1)||location.search),
+      lab=(q.get('s')||'').split(',').map(function(x){return x.trim().slice(0,14);}).filter(Boolean).slice(0,6);
+  if(!lab.length)lab=['반가운 만남','함께한 출장','마감의 밤','크게 웃은 날','든든한 응원','고마운 순간'];
+  var shapes=['c','r','o','r','c','o'],cols=['#1f5fa8','#b3262b','#2c7a4b','#6b3fa0','#c0661f','#1f7a80'],rots=[-12,8,-5,14,-9,6],
+      en=['WELCOME','ARRIVED','STAMPED','HAPPY','CHEERS','THANKS'],box=document.getElementById('stamps');
+  lab.forEach(function(t,i){var d=document.createElement('div');d.className='stamp '+shapes[i];
+    d.style.cssText='color:'+cols[i]+';--rot:'+rots[i]+'deg;animation-delay:'+(.15+i*.22)+'s';
+    var b=document.createElement('span');b.textContent=t;var sm=document.createElement('small');sm.textContent=en[i]+' · 2026';
+    d.appendChild(b);d.appendChild(sm);box.appendChild(d);});
+
+  var st=document.getElementById('stage'),pages=[].slice.call(document.querySelectorAll('.page')),dots=[].slice.call(document.querySelectorAll('#dots i')),
+      prev=document.getElementById('prev'),next=document.getElementById('next'),cur=0;
+  function show(n,back){cur=Math.max(0,Math.min(pages.length-1,n));
+    pages.forEach(function(p,i){p.classList.toggle('on',i===cur);p.classList.toggle('back',!!back);});
+    dots.forEach(function(d,i){d.classList.toggle('on',i===cur);});
+    prev.disabled=cur===0;next.textContent=cur===pages.length-1?'처음으로 ↺':'다음 ›';}
+  document.getElementById('cover').addEventListener('click',function(){st.classList.add('open');show(0);});
+  prev.addEventListener('click',function(){show(cur-1,true);});
+  next.addEventListener('click',function(){
+    if(cur===pages.length-1){document.getElementById('visa').classList.remove('stamped');st.classList.remove('open');show(0);return;}
+    show(cur+1);});
+  document.getElementById('stampbtn').addEventListener('click',function(){document.getElementById('visa').classList.add('stamped');});
+  show(0);
+})();
+</script>
+</body>
+</html>

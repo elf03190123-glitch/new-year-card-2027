@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>긁어 보는 새해 카드 · 새해 인사</title>
+<meta name="description" content="금박을 긁으면 새해 인사가 나와요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elf03190123-glitch.github.io/new-year-card-2027/scratch.html">
+<meta property="og:image" content="https://elf03190123-glitch.github.io/new-year-card-2027/og/scratch.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
+<meta property="og:title" content="새해 카드가 도착했어요 ✨ 긁어서 확인!">
+<meta property="og:description" content="손가락으로 금박을 긁어 보세요. — 박은정 드림">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{--fz:16px;--gold:#f0cf6e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--fz)}
+body{background:#06252b;color:#fff;font-family:'Noto Sans KR',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+.stage{position:relative;max-width:480px;min-height:100svh;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 20%,#14606a 0%,#0b3d45 50%,#06252b 100%)}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh)}}
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 4px;font-size:.78rem;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.6rem 18px 24px;text-align:center}
+.intro h1{font-size:1.45rem;font-weight:700;line-height:1.35}
+.intro p{font-size:.88rem;color:#bfe3df;margin-top:.35rem}
+.card{position:relative;width:100%;max-width:20rem;margin-top:1.1rem;border-radius:1.2rem;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.4);user-select:none;-webkit-user-select:none}
+.under{background:#fffaf0;color:#2a2320;padding:1.6rem 1.3rem 1.4rem;min-height:24rem;display:flex;flex-direction:column;align-items:center;justify-content:center;background-image:radial-gradient(circle at 0 0,rgba(214,64,69,.12) 0 4rem,transparent 4rem),radial-gradient(circle at 100% 100%,rgba(20,96,106,.12) 0 5rem,transparent 5rem)}
+.under .hny{font-size:.75rem;letter-spacing:.3em;color:#c0392b;font-weight:700}
+.under .yr{font-size:4.2rem;font-weight:900;line-height:1;letter-spacing:-.03em;margin-top:.3rem;background:linear-gradient(135deg,#c0392b,#e67e22 60%,#d4a017);-webkit-background-clip:text;background-clip:text;color:transparent}
+.under .to{font-family:'Gowun Batang',serif;font-size:1rem;color:#6a5a52;margin-top:1rem}
+.under h2{font-family:'Gowun Batang',serif;font-size:1.5rem;margin-top:.2rem}
+.under .body{font-family:'Gowun Batang',serif;font-size:.98rem;line-height:1.8;margin-top:.8rem;word-break:keep-all}
+.under .sign{font-family:'Gowun Batang',serif;font-weight:700;margin-top:.8rem}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .9s ease}
+canvas.gone{opacity:0;pointer-events:none}
+.meter{width:100%;max-width:20rem;height:.4rem;border-radius:.2rem;background:rgba(255,255,255,.15);margin-top:.9rem;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.btns{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap;justify-content:center}
+.btns button{border:1px solid rgba(240,207,110,.6);background:rgba(0,0,0,.18);color:#fdf0c8;border-radius:999px;padding:.55rem 1.05rem;font-size:.85rem;font-weight:700}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.confetti i{position:absolute;top:35%;width:.5rem;height:.8rem;border-radius:2px;animation:pop 1.8s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes pop{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.foot{position:relative;z-index:2;text-align:center;font-size:.68rem;letter-spacing:.1em;color:rgba(253,240,200,.5);padding:0 0 16px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="snow" id="snow"></div>
+  <div class="top"><span>HAPPY NEW YEAR</span></div>
+  <main class="wrap">
+    <div class="intro">
+      <h1>새해 카드가 도착했어요</h1>
+      <p>손가락으로 금박을 쓱쓱 긁어 보세요</p>
+    </div>
+    <div class="card" id="card">
+      <div class="under">
+        <div class="hny">HAPPY NEW YEAR</div>
+        <div class="yr">2027</div>
+        <p class="to"><span data-to>소중한 분</span>께</p>
+        <h2>새해 복 많이 받아요!</h2>
+        <p class="body" data-msg>올 한 해 정말 고마웠어요.<br>2027년엔 더 많이 웃고,<br>더 멀리 떠나요!<br>건강하고 행복한 새해 보내요 ♥</p>
+        <p class="sign">박은정 드림</p>
+      </div>
+      <canvas id="cv" aria-label="긁는 금박. 아래 「한 번에 벗기기」 단추로도 열 수 있습니다."></canvas>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+    <div class="btns">
+      <button id="all" type="button">✨ 한 번에 벗기기</button>
+      <button id="again" type="button">↺ 다시 덮기</button>
+    </div>
+  </main>
+  <div class="confetti" id="confetti"></div>
+  <div class="foot">HAPPY NEW YEAR 2027 · 박은정 드림</div>
+</div>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.hash.slice(1)||location.search),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
+  if(to){document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=to;});document.title=to+'께 · '+document.title;}
+  if(msg)document.querySelectorAll('[data-msg]').forEach(function(e){e.textContent=msg;e.style.whiteSpace='pre-line';});
+})();
+
+(function(){
+  var snow=document.getElementById('snow');
+  for(var i=0;i<40;i++){var s=document.createElement('i'),z=Math.random()*4+2;
+    s.style.cssText='left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;--dx:'+(Math.random()*60-30)+'px;animation-duration:'+(Math.random()*6+6)+'s;animation-delay:-'+(Math.random()*10)+'s;opacity:'+(Math.random()*.6+.3);
+    snow.appendChild(s);}
+
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),card=document.getElementById('card'),meter=document.getElementById('meter'),
+      done=false,down=false,last=null,moves=0,painted=false;
+  function rem(){return parseFloat(getComputedStyle(document.documentElement).fontSize)||16;}
+  function paint(){
+    var w=cv.width,h=cv.height,d=window.devicePixelRatio||1;
+    ctx.globalCompositeOperation='source-over';
+    var g=ctx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,'#b8862b');g.addColorStop(.25,'#f7e08f');g.addColorStop(.5,'#d4a63a');g.addColorStop(.75,'#f9e7a6');g.addColorStop(1,'#a87a22');
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    for(var i=0;i<260;i++){ctx.fillStyle='rgba(255,255,255,'+(Math.random()*.35)+')';ctx.beginPath();ctx.arc(Math.random()*w,Math.random()*h,Math.random()*1.6*d,0,7);ctx.fill();}
+    ctx.strokeStyle='rgba(120,80,20,.25)';ctx.lineWidth=2*d;ctx.setLineDash([6*d,6*d]);ctx.strokeRect(12*d,12*d,w-24*d,h-24*d);ctx.setLineDash([]);
+    var r=rem()*d;
+    ctx.fillStyle='rgba(90,55,10,.75)';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='900 '+(2.4*r)+'px "Noto Sans KR",sans-serif';ctx.fillText('✦ 2027 ✦',w/2,h/2-1.6*r);
+    ctx.font='700 '+(1.15*r)+'px "Noto Sans KR",sans-serif';ctx.fillText('여기를 긁어 보세요',w/2,h/2+.6*r);
+    ctx.font='500 '+(.8*r)+'px "Noto Sans KR",sans-serif';ctx.fillText('SCRATCH HERE',w/2,h/2+2*r);
+    painted=true;
+  }
+  function size(){
+    var r=card.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);
+    if(!w||!h||(cv.width===w&&cv.height===h))return;
+    var old=null;
+    if(painted&&cv.width){old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0);}
+    cv.width=w;cv.height=h;
+    if(old){ctx.globalCompositeOperation='source-over';ctx.drawImage(old,0,0,w,h);}else paint();
+  }
+  function pos(e){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;return{x:(e.clientX-r.left)*d,y:(e.clientY-r.top)*d};}
+  function scratch(p){
+    ctx.globalCompositeOperation='destination-out';ctx.strokeStyle='#000';ctx.globalAlpha=1;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.lineWidth=2.4*rem()*(window.devicePixelRatio||1);
+    ctx.beginPath();ctx.moveTo((last||p).x,(last||p).y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;
+    if(++moves%6===0)check();
+  }
+  function check(){
+    var data=ctx.getImageData(0,0,cv.width,cv.height).data,clear=0,n=0;
+    for(var i=3;i<data.length;i+=64){n++;if(data[i]<40)clear++;}
+    var pct=clear/n;meter.style.width=Math.min(100,pct/.55*100)+'%';
+    if(pct>.55)reveal();
+  }
+  function reveal(){
+    if(done)return;done=true;meter.style.width='100%';cv.classList.add('gone');confetti();
+  }
+  function confetti(){
+    var c=document.getElementById('confetti'),cols=['#f0cf6e','#e74c3c','#ffffff','#2ecc71','#f39c12','#ff7aa2'];c.innerHTML='';
+    for(var i=0;i<70;i++){var p=document.createElement('i');
+      p.style.cssText='left:'+(40+Math.random()*20)+'%;background:'+cols[i%cols.length]+';--x:'+(Math.random()*360-180)+'px;--y:'+(Math.random()*420-220)+'px;--r:'+(Math.random()*720-360)+'deg;animation-delay:'+(Math.random()*.2)+'s';
+      c.appendChild(p);}
+    setTimeout(function(){c.innerHTML='';},2300);
+  }
+  cv.addEventListener('pointerdown',function(e){if(done)return;down=true;last=null;cv.setPointerCapture(e.pointerId);scratch(pos(e));});
+  cv.addEventListener('pointermove',function(e){if(down&&!done)scratch(pos(e));});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(t){cv.addEventListener(t,function(){if(down){down=false;last=null;check();}});});
+  document.getElementById('all').addEventListener('click',reveal);
+  document.getElementById('again').addEventListener('click',function(){done=false;meter.style.width='0';cv.classList.remove('gone');paint();});
+  if(window.ResizeObserver)new ResizeObserver(size).observe(card);else window.addEventListener('resize',size);
+  size();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(!done&&moves===0)paint();});
+})();
+</script>
+</body>
+</html>

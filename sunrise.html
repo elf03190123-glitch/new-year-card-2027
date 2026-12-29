@@ -1,134 +1,15 @@
 <!doctype html>
-<html lang="ko">
-<head>
+<html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2027 첫 해돋이 · 새해 인사</title>
 <meta name="description" content="화면을 위로 밀어 2027년 첫 해를 띄워 보세요.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://elf03190123-glitch.github.io/new-year-card-2027/sunrise.html">
+<meta property="og:url" content="https://elf03190123-glitch.github.io/new-year-card-2027/sun">
 <meta property="og:image" content="https://elf03190123-glitch.github.io/new-year-card-2027/og/sunrise.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="800">
 <meta property="og:title" content="2027년 첫 해를 함께 띄워 주세요 🌅">
 <meta property="og:description" content="화면을 위로 밀면 새해 인사가 떠오릅니다. — 박은정 드림">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap">
-<style>
-:root{--fz:16px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{font-size:var(--fz)}
-body{background:#070b22;color:#fff;font-family:'Noto Sans KR',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-button{font-family:inherit;cursor:pointer}
-.stage{--p:0;position:relative;max-width:480px;min-height:100svh;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;background:linear-gradient(180deg,#070b22 0%,#141c48 55%,#2a2f66 100%)}
-.sky2{position:absolute;inset:0;background:linear-gradient(180deg,#7fa8e0 0%,#c7b6dc 28%,#f6b38c 55%,#ffd9a0 72%,#fff1d8 100%);opacity:var(--p)}
-.sky1{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#5a3c78 70%,#c0607a 100%);opacity:calc(var(--p) * 2.2 - var(--p) * var(--p) * 2.2)}
-.stars{position:absolute;inset:0;opacity:calc(1 - var(--p) * 1.6)}
-.star{position:absolute;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite alternate}
-@keyframes tw{to{opacity:.2}}
-.sun{position:absolute;left:50%;width:9rem;height:9rem;margin-left:-4.5rem;border-radius:50%;background:radial-gradient(circle,#fffdf0 0%,#ffe39a 38%,#ff9f55 66%,#ff7a45 70%,rgba(255,122,69,0) 71%);box-shadow:0 0 6rem 2rem rgba(255,170,90,calc(var(--p) * .55))}
-.mount{position:absolute;left:0;right:0;width:100%;display:block}
-.m1{bottom:20%;height:13%}
-.m2{bottom:20%;height:8%}
-.sea{position:absolute;left:0;right:0;bottom:0;height:20.5%;background:linear-gradient(180deg,#1a2050,#0b1030)}
-.sea2{position:absolute;left:0;right:0;bottom:0;height:20.5%;background:linear-gradient(180deg,#e7a37c,#8a6a8f 60%,#4d4a7a);opacity:var(--p)}
-.ref{position:absolute;left:50%;bottom:0;width:5rem;height:20.5%;margin-left:-2.5rem;background:repeating-linear-gradient(180deg,rgba(255,226,160,.85) 0 3px,transparent 3px 9px);-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);opacity:calc(var(--p) * 1.2 - .2)}
-.top{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 4px;font-size:.78rem;letter-spacing:.14em;color:rgba(255,255,255,.8)}
-.cap{position:relative;z-index:4;text-align:center;margin-top:1.2rem;height:2.2rem}
-.cap span{position:absolute;left:0;right:0;font-family:'Gowun Batang',serif;font-size:1.15rem;font-weight:700;letter-spacing:.04em}
-.cap .a{opacity:calc(1 - var(--p) * 2.5)}
-.cap .b{opacity:calc(var(--p) * 2.5 - 1.5);color:#7a3a2a}
-.msg{position:relative;z-index:4;margin:.4rem 18px 0;align-self:center;width:calc(100% - 36px);max-width:22rem;color:#2e2236;padding:.6rem .4rem;text-align:center;text-shadow:0 0 14px rgba(255,248,235,.9),0 0 3px rgba(255,248,235,.8);opacity:calc((var(--p) - .72) * 3.6);transform:translateY(calc((1 - var(--p)) * 3rem));pointer-events:none}
-.stage.done .msg{pointer-events:auto}
-.msg .yr{font-size:.78rem;letter-spacing:.3em;color:#c0502a;font-weight:700}
-.msg .to{font-family:'Gowun Batang',serif;font-size:1rem;margin-top:.6rem;color:#5d4a52}
-.msg h1{font-family:'Gowun Batang',serif;font-size:1.65rem;line-height:1.35;margin-top:.25rem}
-.msg .body{font-family:'Gowun Batang',serif;font-size:.98rem;line-height:1.85;margin-top:.8rem;word-break:keep-all}
-.msg .sign{font-family:'Gowun Batang',serif;font-weight:700;margin-top:.9rem}
-.msg button{margin-top:.9rem;border:1px solid rgba(80,50,60,.35);background:rgba(255,250,240,.55);color:#4d3a44;text-shadow:none;border-radius:999px;padding:.5rem 1rem;font-size:.82rem}
-.hint{position:absolute;z-index:5;left:0;right:0;bottom:7%;text-align:center;opacity:calc(1 - var(--p) * 3);pointer-events:none}
-.stage:not(.moving) .hint{pointer-events:auto}
-.hint .arrow{display:block;font-size:1.6rem;animation:bob 1.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-.6rem)}}
-.hint p{font-size:.95rem;font-weight:500;margin-top:.3rem;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.hint button{margin-top:.8rem;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:.55rem 1.1rem;font-size:.85rem;font-weight:700}
-.foot{position:absolute;z-index:4;left:0;right:0;bottom:10px;text-align:center;font-size:.68rem;letter-spacing:.1em;color:rgba(255,255,255,.55)}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
-</style>
-</head>
-<body>
-<div class="stage" id="stage" tabindex="0" aria-label="위로 밀거나 「해 띄우기」 단추를 누르면 해가 뜹니다">
-  <div class="sky1"></div>
-  <div class="sky2"></div>
-  <div class="stars" id="stars"></div>
-  <div class="sun" id="sun"></div>
-  <svg class="mount m1" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path id="m1" d="M0 100 L0 62 L40 40 L80 58 L130 22 L175 50 L215 34 L260 60 L310 28 L355 52 L400 38 L400 100 Z" fill="#1b2150"/></svg>
-  <svg class="mount m2" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path id="m2" d="M0 100 L0 50 L55 30 L105 55 L160 35 L230 62 L290 30 L345 52 L400 26 L400 100 Z" fill="#10153a"/></svg>
-  <div class="sea"></div><div class="sea2"></div><div class="ref"></div>
-
-  <div class="top"><span>2027 丁未年</span></div>
-  <div class="cap"><span class="a">2026년의 마지막 밤</span><span class="b">2027년 첫 아침</span></div>
-
-  <section class="msg" aria-live="polite">
-    <div class="yr">HAPPY NEW YEAR 2027</div>
-    <p class="to"><span data-to>소중한 분</span>께</p>
-    <h1>새해 복<br>많이 받으십시오</h1>
-    <p class="body" data-msg>지난 한 해 베풀어 주신 마음에<br>깊이 감사드립니다.<br>붉은 해처럼 힘차게 떠오르는<br>2027년 정미년,<br>늘 건강하시고 뜻하시는 모든 일<br>이루시길 기원합니다.</p>
-    <p class="sign">박은정 드림</p>
-    <button id="again" type="button">↺ 다시 보기</button>
-  </section>
-
-  <div class="hint">
-    <span class="arrow">☝</span>
-    <p>화면을 위로 밀어<br>새해 첫 해를 띄워 주세요</p>
-    <button id="auto" type="button">🌅 해 띄우기</button>
-  </div>
-  <div class="foot">박은정 드림</div>
-</div>
-
-<script>
-(function(){
-  var q=new URLSearchParams(location.hash.slice(1)||location.search),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
-  if(to){document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=to;});document.title=to+'께 · '+document.title;}
-  if(msg)document.querySelectorAll('[data-msg]').forEach(function(e){e.textContent=msg;e.style.whiteSpace='pre-line';});
-})();
-
-(function(){
-  var st=document.getElementById('stage'),sun=document.getElementById('sun'),stars=document.getElementById('stars'),
-      m1=document.getElementById('m1'),m2=document.getElementById('m2'),p=0,anim=null,drag=null;
-  for(var i=0;i<80;i++){var s=document.createElement('i');s.className='star';var z=Math.random()*2+1;
-    s.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*62)+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+(Math.random()*3)+'s';stars.appendChild(s);}
-  function mix(a,b,t){var x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);
-    var r=Math.round((x>>16)+((y>>16)-(x>>16))*t),g=Math.round((x>>8&255)+((y>>8&255)-(x>>8&255))*t),bl=Math.round((x&255)+((y&255)-(x&255))*t);
-    return 'rgb('+r+','+g+','+bl+')';}
-  function set(v){
-    p=Math.max(0,Math.min(1,v));st.style.setProperty('--p',p.toFixed(3));
-    var h=st.clientHeight,horizon=h*0.205;
-    sun.style.bottom=(horizon-sun.offsetHeight+p*(sun.offsetHeight*0.8+h*0.2))+'px';
-    m1.setAttribute('fill',mix('#1b2150','#b4789a',p));m2.setAttribute('fill',mix('#10153a','#7a557e',p));
-    st.classList.toggle('done',p>=.98);
-  }
-  function animateTo(t,ms){
-    cancelAnimationFrame(anim);var a=p,t0=performance.now();
-    (function step(now){var k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3);set(a+(t-a)*e);if(k<1)anim=requestAnimationFrame(step);})(t0);
-  }
-  st.addEventListener('pointerdown',function(e){
-    if(e.target.closest('button'))return;
-    cancelAnimationFrame(anim);drag={y:e.clientY,p:p};st.classList.add('moving');
-    try{st.setPointerCapture(e.pointerId);}catch(_){}
-  });
-  st.addEventListener('pointermove',function(e){if(!drag)return;set(drag.p+(drag.y-e.clientY)/(st.clientHeight*.55));});
-  function end(){if(!drag)return;drag=null;st.classList.remove('moving');if(p>.55)animateTo(1,900);else if(p<.15)animateTo(0,500);}
-  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
-  st.addEventListener('wheel',function(e){e.preventDefault();cancelAnimationFrame(anim);set(p-e.deltaY/900);},{passive:false});
-  st.addEventListener('keydown',function(e){if(e.key==='ArrowUp'){set(p+.08);e.preventDefault();}if(e.key==='ArrowDown'){set(p-.08);e.preventDefault();}});
-  document.getElementById('auto').addEventListener('click',function(){animateTo(1,3200);});
-  document.getElementById('again').addEventListener('click',function(){animateTo(0,1400);});
-  window.addEventListener('resize',function(){set(p);});
-  if(window.ResizeObserver)new ResizeObserver(function(){set(p);}).observe(st);
-  set(0);
-})();
-</script>
-</body>
-</html>
+<script>location.replace("sun"+location.search+location.hash);</script>
+</head><body></body></html>

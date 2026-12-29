@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>정미년 복주머니 · 새해 인사</title>
+<meta name="description" content="붉은 양의 해, 복주머니를 열어 2027년 운세를 받아 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elf03190123-glitch.github.io/new-year-card-2027/bok">
+<meta property="og:image" content="https://elf03190123-glitch.github.io/new-year-card-2027/og/pouch.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
+<meta property="og:title" content="정미년 복주머니가 도착했어요 🧧">
+<meta property="og:description" content="톡 눌러 열면 2027년 운세가 나와요. — 박은정 드림">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{--fz:16px;--gold:#f2c65d;--red:#b3141f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--fz)}
+body{background:#3d080c;color:#fff;font-family:'Noto Sans KR',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+.stage{position:relative;max-width:480px;min-height:100svh;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 35%,#b9252c 0%,#83161c 52%,#4d0a0f 100%)}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,198,93,.16) 1.2px,transparent 1.5px);background-size:18px 18px;pointer-events:none}
+.stage::after{content:"";position:absolute;left:0;right:0;top:0;height:.5rem;background:repeating-linear-gradient(90deg,#f2c65d 0 1rem,#1d6b55 1rem 2rem,#f6f0e0 2rem 3rem,#2a4fa0 3rem 4rem,#e8708a 4rem 5rem)}
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 16px 4px;font-size:.78rem;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.wrap{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.6rem 18px 26px;text-align:center}
+.intro h1{font-family:'Gowun Batang',serif;font-size:1.7rem;font-weight:700;line-height:1.35;margin-top:.4rem}
+.intro p{font-size:.9rem;color:#fbd9a8;margin-top:.45rem}
+.stage.opened .intro p{display:none}
+.scroll{display:none;position:relative;width:100%;max-width:19rem;margin-top:1.1rem}
+.stage.opened .scroll{display:block;animation:rise 1s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes rise{from{opacity:0;transform:translateY(9rem) scale(.25)}}
+.rod{height:.8rem;border-radius:.4rem;background:linear-gradient(180deg,#6d1218,#3f070b);position:relative;margin:0 -.6rem;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.rod::before,.rod::after{content:"";position:absolute;top:-.15rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--gold)}
+.rod::before{left:-.35rem}.rod::after{right:-.35rem}
+.paper{background:#fbf3e1;color:#3b2618;padding:1.2rem 1.2rem 1.1rem;position:relative;background-image:linear-gradient(90deg,rgba(150,110,60,.06) 1px,transparent 1px);background-size:9px 100%}
+.paper .lab{font-size:.72rem;letter-spacing:.2em;color:#9b1520;font-weight:700}
+.seal{position:absolute;right:.9rem;top:.8rem;width:3.1rem;height:3.1rem;border:2px solid #c4212d;border-radius:.4rem;color:#c4212d;font-family:'Gowun Batang',serif;font-weight:700;font-size:1.05rem;display:flex;align-items:center;justify-content:center;transform:rotate(10deg);opacity:.85;line-height:1.05}
+.fortune{font-family:'Gowun Batang',serif;font-size:1.35rem;font-weight:700;line-height:1.55;margin:1.2rem 0 .9rem;min-height:4.2rem;word-break:keep-all;display:flex;align-items:center;justify-content:center}
+.fortune.flip{animation:flip .55s ease}
+@keyframes flip{40%{opacity:0;transform:rotateX(80deg)}60%{opacity:0;transform:rotateX(-80deg)}}
+.paper .greet{font-family:'Gowun Batang',serif;font-size:.95rem;line-height:1.8;color:#5b4232;border-top:1px dashed #d8c7a6;padding-top:.8rem;word-break:keep-all}
+.paper .sign{font-family:'Gowun Batang',serif;font-weight:700;margin-top:.6rem;font-size:.95rem}
+.pouchbox{position:relative;padding-top:1.6rem;display:flex;flex-direction:column;align-items:center}
+.glow{position:absolute;left:50%;top:22%;width:16rem;height:16rem;margin-left:-8rem;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.75),rgba(255,226,140,0) 65%);opacity:0;transform:scale(.3);pointer-events:none}
+.stage.opened .glow{animation:burst 1.3s ease-out forwards}
+@keyframes burst{30%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+.pouchbtn{background:none;border:0;padding:0;display:block;width:15rem;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.stage.opened .pouchbtn{width:7.5rem}
+.pouch{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));transform-origin:50% 90%}
+.pouchbtn.shake .pouch{animation:shake .6s ease}
+@keyframes shake{20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+.tassel{transform-origin:100px 104px;animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(6deg)}}
+.tap{font-size:.95rem;font-weight:700;color:#fff;margin-top:.8rem;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+.stage.opened .tap{display:none}
+.btns{display:none;gap:.5rem;margin-top:1rem;flex-wrap:wrap;justify-content:center}
+.stage.opened .btns{display:flex}
+.btns button{border:1px solid rgba(242,198,93,.7);background:rgba(0,0,0,.15);color:#fbe7b5;border-radius:999px;padding:.6rem 1.1rem;font-size:.88rem;font-weight:700}
+.btns button.pri{background:var(--gold);color:#5a0f14;border-color:var(--gold)}
+.foot{position:relative;z-index:2;text-align:center;font-size:.68rem;letter-spacing:.1em;color:rgba(251,231,181,.55);padding:0 0 16px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="top"><span>2027 丁未年</span></div>
+  <main class="wrap">
+    <div class="intro">
+      <h1><span data-to>소중한 분</span>께<br>복주머니가 왔어요</h1>
+      <p>붉은 양의 해, 올해의 운세가 들어 있어요</p>
+    </div>
+
+    <div class="scroll" aria-live="polite">
+      <div class="rod"></div>
+      <div class="paper">
+        <div class="lab">2027 신년 운세</div>
+        <div class="seal" id="seal">대길</div>
+        <p class="fortune" id="fortune">—</p>
+        <p class="greet" data-msg>새해 복 많이 받으세요!<br>2027년에도 웃을 일 가득하시길 바라요.</p>
+        <p class="sign">박은정 드림</p>
+      </div>
+      <div class="rod"></div>
+    </div>
+
+    <div class="pouchbox">
+      <div class="glow"></div>
+      <button class="pouchbtn" id="pouch" type="button" aria-label="복주머니 열기">
+        <svg class="pouch" viewBox="0 0 200 222" aria-hidden="true">
+          <defs>
+            <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#b8121f"/><stop offset=".45" stop-color="#ea3442"/><stop offset="1" stop-color="#9a0f1a"/></linearGradient>
+            <linearGradient id="ng" x1="0" x2="1"><stop offset="0" stop-color="#d43a6a"/><stop offset=".5" stop-color="#f06c95"/><stop offset="1" stop-color="#c22f5d"/></linearGradient>
+          </defs>
+          <path d="M64 98 C58 72 63 52 72 38 L128 38 C137 52 142 72 136 98 Z" fill="url(#ng)"/>
+          <path d="M80 40 L84 95 M92 40 L93 97 M100 40 L100 97 M108 40 L107 97 M120 40 L116 95" stroke="#9e2049" stroke-width="2" opacity=".45"/>
+          <ellipse cx="100" cy="38" rx="28" ry="5.5" fill="#f2c65d"/>
+          <path d="M64 98 C30 112 22 160 33 186 C46 214 154 214 167 186 C178 160 170 112 136 98 C118 92 82 92 64 98 Z" fill="url(#pg)"/>
+          <path d="M33 186 C46 214 154 214 167 186 C150 196 50 196 33 186 Z" fill="#1d6b55" opacity=".9"/>
+          <path d="M35 180 C70 194 130 194 165 180" stroke="#f2c65d" stroke-width="3" fill="none"/>
+          <path d="M40 128 q6 -8 12 0 q6 8 12 0 M136 128 q6 -8 12 0 q6 8 12 0" stroke="#f2c65d" stroke-width="2" fill="none" opacity=".7"/>
+          <circle cx="100" cy="150" r="21" fill="#f6d27a" stroke="#b8862b" stroke-width="2"/>
+          <circle cx="100" cy="150" r="16" fill="none" stroke="#b8862b" stroke-width="1" opacity=".6"/>
+          <text x="100" y="158.5" text-anchor="middle" font-size="23" font-family="'Gowun Batang',serif" font-weight="700" fill="#9b1520">福</text>
+          <path d="M60 99 C80 108 120 108 140 99" stroke="#f2c65d" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <g class="tassel">
+            <circle cx="88" cy="106" r="6" fill="#f2c65d"/><circle cx="112" cy="106" r="6" fill="#f2c65d"/>
+            <path d="M86 111 L80 126 M89 112 L88 127 M114 111 L120 126 M111 112 L112 127" stroke="#f2c65d" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </button>
+      <div class="tap">👆 주머니를 톡 눌러 주세요</div>
+      <div class="btns">
+        <button class="pri" id="more" type="button">🧧 다른 덕담 뽑기</button>
+        <button id="again" type="button">↺ 다시 묶기</button>
+      </div>
+    </div>
+  </main>
+  <div class="foot">HAPPY NEW YEAR 2027 · 박은정 드림</div>
+</div>
+
+<script>
+(function(){
+  var q=(function(){var r=location.hash.slice(1),d=r;try{d=decodeURIComponent(r)}catch(e){}if(!d)return new URLSearchParams(location.search);if(d.indexOf('=')>=0)return new URLSearchParams(r);var p=d.split('/'),q=new URLSearchParams();q.set('to',p[0].replace(/_/g,' '));if(p[1])q.set('s',p[1].replace(/_/g,' '));return q})(),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
+  if(to){document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=to;});document.title=to+'께 · '+document.title;}
+  if(msg)document.querySelectorAll('[data-msg]').forEach(function(e){e.textContent=msg;e.style.whiteSpace='pre-line';});
+})();
+
+(function(){
+  var F=[
+    ['대길','좌석 업그레이드운이<br>활짝 열리는 해'],
+    ['대길','가는 곳마다<br>날씨가 맑은 해'],
+    ['길','수하물이 늘<br>가장 먼저 나오는 해'],
+    ['대길','지연 없는 한 해,<br>일도 인생도 정시 출발'],
+    ['길','통장 잔고가<br>마일리지처럼 쌓이는 해'],
+    ['대길','좋은 사람과 좋은 곳에<br>자주 가게 되는 해'],
+    ['길','여권에 새 도장이<br>하나씩 늘어나는 해'],
+    ['대길','계획한 여행은 모두 떠나고<br>떠난 여행은 모두 좋은 기억'],
+    ['길','하루에 한 번은 꼭<br>크게 웃을 일이 생기는 해'],
+    ['대길','건강운 만점,<br>계단도 가볍게 오르는 해'],
+    ['길','기다리던 소식이<br>봄바람처럼 도착하는 해'],
+    ['대길','양처럼 순하게,<br>붉은 기운처럼 힘차게'],
+    ['길','옆자리 운 최고,<br>조용하고 친절한 사람만 만나는 해'],
+    ['대길','하는 일마다<br>순풍이 부는 해'],
+    ['길','잠 잘 자고 밥 맛있는 해,<br>그게 최고의 복'],
+    ['대길','생각지 못한 곳에서<br>귀인을 만나는 해'],
+    ['길','작은 용기가<br>큰 기회로 바뀌는 해'],
+    ['길','가족과 함께하는 시간이<br>더 길어지는 해'],
+    ['길','면세점 쇼핑이<br>늘 예산 안에서 끝나는 해'],
+    ['대길','바라던 일이<br>하나씩 이루어지는 해']
+  ];
+  var st=document.getElementById('stage'),pb=document.getElementById('pouch'),fo=document.getElementById('fortune'),se=document.getElementById('seal'),last=-1;
+  function pick(){var i;do{i=Math.floor(Math.random()*F.length);}while(i===last);last=i;fo.innerHTML=F[i][1];se.textContent=F[i][0];}
+  pb.addEventListener('click',function(){
+    if(st.classList.contains('opened')||pb.classList.contains('shake'))return;
+    pb.classList.add('shake');
+    setTimeout(function(){pb.classList.remove('shake');pick();st.classList.add('opened');},620);
+  });
+  document.getElementById('more').addEventListener('click',function(){
+    fo.classList.remove('flip');void fo.offsetWidth;fo.classList.add('flip');setTimeout(pick,250);
+  });
+  document.getElementById('again').addEventListener('click',function(){st.classList.remove('opened');});
+})();
+</script>
+</body>
+</html>

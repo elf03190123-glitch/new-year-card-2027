@@ -6,7 +6,7 @@
 <title>2027 새해 여권 · 새해 인사</title>
 <meta name="description" content="2026년 함께한 순간의 도장과 2027년 입국 허가 도장이 담긴 새해 여권입니다.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://elf03190123-glitch.github.io/new-year-card-2027/passport.html">
+<meta property="og:url" content="https://elf03190123-glitch.github.io/new-year-card-2027/passport">
 <meta property="og:image" content="https://elf03190123-glitch.github.io/new-year-card-2027/og/passport.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="800">
@@ -171,14 +171,14 @@ button{font-family:inherit;cursor:pointer}
 
 <script>
 (function(){
-  var q=new URLSearchParams(location.hash.slice(1)||location.search),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
+  var q=(function(){var r=location.hash.slice(1),d=r;try{d=decodeURIComponent(r)}catch(e){}if(!d)return new URLSearchParams(location.search);if(d.indexOf('=')>=0)return new URLSearchParams(r);var p=d.split('/'),q=new URLSearchParams();q.set('to',p[0].replace(/_/g,' '));if(p[1])q.set('s',p[1].replace(/_/g,' '));return q})(),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
   if(to){document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=to;});document.title=to+'께 · '+document.title;}
   if(msg)document.querySelectorAll('[data-msg]').forEach(function(e){e.textContent=msg;e.style.whiteSpace='pre-line';});
 })();
 
 (function(){
   /* 도장 문구: ?s=첫 만남,부산 출장,... (최대 6개) */
-  var q=new URLSearchParams(location.hash.slice(1)||location.search),
+  var q=(function(){var r=location.hash.slice(1),d=r;try{d=decodeURIComponent(r)}catch(e){}if(!d)return new URLSearchParams(location.search);if(d.indexOf('=')>=0)return new URLSearchParams(r);var p=d.split('/'),q=new URLSearchParams();q.set('to',p[0].replace(/_/g,' '));if(p[1])q.set('s',p[1].replace(/_/g,' '));return q})(),
       lab=(q.get('s')||'').split(',').map(function(x){return x.trim().slice(0,14);}).filter(Boolean).slice(0,6);
   if(!lab.length)lab=['반가운 만남','함께한 출장','마감의 밤','크게 웃은 날','든든한 응원','고마운 순간'];
   var shapes=['c','r','o','r','c','o'],cols=['#1f5fa8','#b3262b','#2c7a4b','#6b3fa0','#c0661f','#1f7a80'],rots=[-12,8,-5,14,-9,6],

@@ -6,7 +6,7 @@
 <title>긁어 보는 새해 카드 · 새해 인사</title>
 <meta name="description" content="금박을 긁으면 새해 인사가 나와요.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://elf03190123-glitch.github.io/new-year-card-2027/scratch.html">
+<meta property="og:url" content="https://elf03190123-glitch.github.io/new-year-card-2027/scratch">
 <meta property="og:image" content="https://elf03190123-glitch.github.io/new-year-card-2027/og/scratch.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="800">
@@ -82,7 +82,7 @@ canvas.gone{opacity:0;pointer-events:none}
 
 <script>
 (function(){
-  var q=new URLSearchParams(location.hash.slice(1)||location.search),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
+  var q=(function(){var r=location.hash.slice(1),d=r;try{d=decodeURIComponent(r)}catch(e){}if(!d)return new URLSearchParams(location.search);if(d.indexOf('=')>=0)return new URLSearchParams(r);var p=d.split('/'),q=new URLSearchParams();q.set('to',p[0].replace(/_/g,' '));if(p[1])q.set('s',p[1].replace(/_/g,' '));return q})(),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
   if(to){document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=to;});document.title=to+'께 · '+document.title;}
   if(msg)document.querySelectorAll('[data-msg]').forEach(function(e){e.textContent=msg;e.style.whiteSpace='pre-line';});
 })();

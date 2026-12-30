@@ -69,13 +69,12 @@ button{font-family:inherit;cursor:pointer}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 #7e1a1e}
 @keyframes pulse{50%{filter:brightness(1.12)}}
 .hint{text-align:center;font-size:.72rem;color:#8a8f9c;margin-top:.6rem}
-/* 비행기: 왼쪽 밖 → 오른쪽 밖으로 일정한 각도(약 17°)로 상승. 기수 방향 = 진행 방향 */
+/* 비행기: 왼쪽 밖 → 오른쪽 밖으로 약한 우상향 포물선(처음 약 3° → 끝 약 22°). 기수 방향 = 그 순간 진행 방향, 비행운도 지나온 곡선을 따라감. 움직임은 스크립트(fly) */
 .flight{position:absolute;z-index:3;left:0;top:62%;width:100%;height:0;pointer-events:none;visibility:hidden}
-.stage.boarding .flight{visibility:visible;animation:cruise 2.6s cubic-bezier(.3,.15,.6,.9) .8s both}
-@keyframes cruise{from{transform:translate(-14%,0)}to{transform:translate(122%,-10rem)}}
+.stage.boarding .flight,.stage.boarding .trail{visibility:visible}
 .jet{position:absolute;left:0;top:0;width:3.4rem;height:3.4rem;transform:translate(-50%,-50%)}
-.jet svg{display:block;width:100%;height:100%;transform:rotate(27deg);filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
-.contrail{position:absolute;right:50%;top:50%;width:15rem;height:2px;margin-top:-1px;border-radius:1px;transform-origin:100% 50%;transform:rotate(-17deg);background:linear-gradient(to left,rgba(255,255,255,.8),rgba(255,255,255,0))}
+.jet svg{display:block;width:100%;height:100%;transform:rotate(45deg);filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.trail{position:absolute;z-index:3;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden;overflow:visible;transition:opacity .5s}
 .msg{display:none;width:100%;max-width:22.5rem;background:rgba(255,253,247,.94);color:var(--ink);border-radius:1.2rem;padding:1.5rem 1.35rem 1.35rem;text-align:center;box-shadow:0 20px 40px rgba(80,30,10,.25)}
 .msg.on{display:block;animation:up 1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(2rem)}}
@@ -99,7 +98,8 @@ button{font-family:inherit;cursor:pointer}
 
   <div class="top"><span>EJ2027 특별편</span></div>
 
-  <div class="flight" aria-hidden="true"><div class="jet"><div class="contrail"></div><svg viewBox="0 0 64 64"><path fill="#fff" d="M60 6c-2-2-6-1-9 2L39 20 13 13l-5 5 21 11-9 10-8-2-4 4 10 5 5 10 4-4-2-8 10-9 11 21 5-5-7-26L56 15c3-3 4-7 4-9z"/></svg></div></div>
+  <svg class="trail" aria-hidden="true"><defs><linearGradient id="tg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient></defs><path fill="none" stroke="url(#tg)" stroke-width="2" stroke-linecap="round"/></svg>
+  <div class="flight" aria-hidden="true"><div class="jet"><svg viewBox="0 0 64 64"><path fill="#fff" d="M60 6c-2-2-6-1-9 2L39 20 13 13l-5 5 21 11-9 10-8-2-4 4 10 5 5 10 4-4-2-8 10-9 11 21 5-5-7-26L56 15c3-3 4-7 4-9z"/></svg></div></div>
 
   <main class="wrap">
     <div class="intro">
@@ -160,14 +160,35 @@ button{font-family:inherit;cursor:pointer}
   var h='';for(var j=0;j<70;j++){h+='<i style="width:'+[1,1,2,3,1,2][Math.floor(Math.random()*6)]+'px"></i>';}bar.innerHTML=h;
 
   var go=document.getElementById('go'),msg=document.getElementById('msg'),tk=document.getElementById('ticket'),timers=[];
+  /* 비행기 길: y = -H(a·u + b·u²) — 처음엔 거의 수평, 갈수록 조금씩 더 올라가는 포물선 */
+  var fl=st.querySelector('.flight'),jet=fl.querySelector('.jet'),sv=st.querySelector('.trail'),tr=st.querySelector('.trail path'),tg=document.getElementById('tg'),raf=0;
+  function place(u,W,oy){var x0=-.14*W,x1=1.22*W,H=.32*W,a=.25,b=.75;
+    return{x:x0+u*(x1-x0),y:oy-H*(a*u+b*u*u),ang:Math.atan2(H*(a+2*b*u),x1-x0)*180/Math.PI};}
+  function fly(){
+    var W=st.clientWidth,oy=st.clientHeight*.62,t0=0,D=2600,TL=240;
+    fl.style.transform='translate(-999px,0)';tr.setAttribute('d','');sv.style.opacity=1;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    function step(now){
+      if(!t0)t0=now;var t=Math.min(1,(now-t0)/D),u=t*(.35+.65*t),p=place(u,W,oy),d='',k,q;
+      fl.style.transform='translate('+p.x+'px,'+(p.y-oy)+'px)';
+      jet.style.transform='translate(-50%,-50%) rotate('+(-p.ang)+'deg)';
+      for(k=0;k<=24;k++){q=place(u*k/24,W,oy);d+=(k?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1);}
+      tr.setAttribute('d',d);
+      var r=p.ang*Math.PI/180;tg.setAttribute('x1',p.x-TL*Math.cos(r));tg.setAttribute('y1',p.y+TL*Math.sin(r));tg.setAttribute('x2',p.x);tg.setAttribute('y2',p.y);
+      if(t<1)raf=requestAnimationFrame(step);else sv.style.opacity=0;
+    }
+    raf=requestAnimationFrame(step);
+  }
   go.addEventListener('click',function(){
     if(st.classList.contains('boarding'))return;
     st.classList.add('boarding');
+    fl.style.transform='translate(-999px,0)';tr.setAttribute('d','');
+    timers.push(setTimeout(fly,800));
     timers.push(setTimeout(function(){st.classList.add('landed');},1900));
     timers.push(setTimeout(function(){tk.style.display='none';msg.classList.add('on');},3300));
   });
   document.getElementById('again').addEventListener('click',function(){
-    timers.forEach(clearTimeout);timers=[];
+    timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);tr.setAttribute('d','');
     msg.classList.remove('on');tk.style.display='';
     st.classList.remove('landed','boarding');
   });

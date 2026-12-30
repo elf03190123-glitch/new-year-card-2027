@@ -180,7 +180,7 @@ button{font-family:inherit;cursor:pointer}
   /* 도장 문구: ?s=첫 만남,부산 출장,... (최대 6개) */
   var q=(function(){var r=location.hash.slice(1),d=r;try{d=decodeURIComponent(r)}catch(e){}if(!d)return new URLSearchParams(location.search);if(d.indexOf('=')>=0)return new URLSearchParams(r);var p=d.split('/'),q=new URLSearchParams();q.set('to',p[0].replace(/_/g,' '));if(p[1])q.set('s',p[1].replace(/_/g,' '));return q})(),
       lab=(q.get('s')||'').split(',').map(function(x){return x.trim().slice(0,14);}).filter(Boolean).slice(0,6);
-  if(!lab.length)lab=['반가운 만남','함께한 출장','마감의 밤','크게 웃은 날','든든한 응원','고마운 순간'];
+  if(!lab.length)lab=['반가운 만남','뜻깊은 협업','마감의 밤','크게 웃은 날','든든한 응원','고마운 순간'];
   var shapes=['c','r','o','r','c','o'],cols=['#1f5fa8','#b3262b','#2c7a4b','#6b3fa0','#c0661f','#1f7a80'],rots=[-12,8,-5,14,-9,6],
       en=['WELCOME','ARRIVED','STAMPED','HAPPY','CHEERS','THANKS'],box=document.getElementById('stamps');
   lab.forEach(function(t,i){var d=document.createElement('div');d.className='stamp '+shapes[i];

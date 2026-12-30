@@ -69,7 +69,7 @@ button{font-family:inherit;cursor:pointer}
 .go:active{transform:translateY(4px);box-shadow:0 2px 0 #7e1a1e}
 @keyframes pulse{50%{filter:brightness(1.12)}}
 .hint{text-align:center;font-size:.72rem;color:#8a8f9c;margin-top:.6rem}
-/* 비행기: 왼쪽 밖 → 오른쪽 밖으로 약한 우상향 포물선(처음 약 3° → 끝 약 22°). 기수 방향 = 그 순간 진행 방향, 비행운도 지나온 곡선을 따라감. 움직임은 스크립트(fly) */
+/* 비행기: 왼쪽 밖 → 오른쪽 밖으로 위로 볼록한 약한 우상향 포물선(처음 약 22°로 오르다 끝에서 약 3°로 완만해짐). 기수 방향 = 그 순간 진행 방향, 비행운도 지나온 곡선을 따라감. 움직임은 스크립트(fly) */
 .flight{position:absolute;z-index:3;left:0;top:62%;width:100%;height:0;pointer-events:none;visibility:hidden}
 .stage.boarding .flight,.stage.boarding .trail{visibility:visible}
 .jet{position:absolute;left:0;top:0;width:3.4rem;height:3.4rem;transform:translate(-50%,-50%)}
@@ -160,10 +160,10 @@ button{font-family:inherit;cursor:pointer}
   var h='';for(var j=0;j<70;j++){h+='<i style="width:'+[1,1,2,3,1,2][Math.floor(Math.random()*6)]+'px"></i>';}bar.innerHTML=h;
 
   var go=document.getElementById('go'),msg=document.getElementById('msg'),tk=document.getElementById('ticket'),timers=[];
-  /* 비행기 길: y = -H(a·u + b·u²) — 처음엔 거의 수평, 갈수록 조금씩 더 올라가는 포물선 */
+  /* 비행기 길: y = -H((a+2b)·u - b·u²) — 위로 볼록: 처음엔 더 가파르게 오르고 갈수록 완만해지는 포물선 */
   var fl=st.querySelector('.flight'),jet=fl.querySelector('.jet'),sv=st.querySelector('.trail'),tr=st.querySelector('.trail path'),tg=document.getElementById('tg'),raf=0;
   function place(u,W,oy){var x0=-.14*W,x1=1.22*W,H=.32*W,a=.25,b=.75;
-    return{x:x0+u*(x1-x0),y:oy-H*(a*u+b*u*u),ang:Math.atan2(H*(a+2*b*u),x1-x0)*180/Math.PI};}
+    return{x:x0+u*(x1-x0),y:oy-H*((a+2*b)*u-b*u*u),ang:Math.atan2(H*(a+2*b*(1-u)),x1-x0)*180/Math.PI};}
   function fly(){
     var W=st.clientWidth,oy=st.clientHeight*.62,t0=0,D=2600,TL=240;
     fl.style.transform='translate(-999px,0)';tr.setAttribute('d','');sv.style.opacity=1;

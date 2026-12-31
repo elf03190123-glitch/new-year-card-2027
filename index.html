@@ -41,6 +41,12 @@ h2{font-size:1.05rem;margin:1.6rem 0 .7rem}
 .btn.sec{background:#e9e4da;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
 .ok{font-size:.8rem;color:#1f7a4d;margin-top:.4rem;min-height:1.2em}
 .hide{display:none}
+.lrow{display:flex;align-items:center;gap:.7rem;margin:0 0 .8rem;font-weight:700;font-size:.9rem}
+.seg{display:inline-flex;border:1px solid #cfc9bd;border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:.45rem 1.1rem;font-weight:700;color:var(--sub);cursor:pointer}
+.seg button+button{border-left:1px solid #cfc9bd}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.c:disabled{opacity:.42;cursor:not-allowed}
 footer{text-align:center;font-size:.75rem;color:var(--sub);padding:1rem}
 @media (max-width:520px){.row{grid-template-columns:1fr}.row label{padding-top:0}}
 </style>
@@ -49,11 +55,12 @@ footer{text-align:center;font-size:.75rem;color:var(--sub);padding:1rem}
 <header><h1>2027 새해 인사 카드</h1><div class="fs" id="fs" role="group" aria-label="글자 크기"></div></header>
 <main>
   <h2>1. 카드 고르기</h2>
+  <div class="lrow">카드 언어 <div class="seg" id="lang" role="group" aria-label="카드 언어"><button type="button" data-l="ko" aria-pressed="true">한국어</button><button type="button" data-l="en" aria-pressed="false">English</button></div></div>
   <div class="cards" id="cards"></div>
 
   <h2>2. 받는 분과 문구</h2>
   <div class="form">
-    <div class="row"><label for="to">받는 분</label><div><input id="to" placeholder="예: 김민수 대표님" maxlength="30"><div class="help">카드에 「○○께」로 들어갑니다. 「사랑하는 희연에게」처럼 끝에 에게·께·한테를 쓰면 「께」를 붙이지 않습니다. 비우면 「소중한 분께」.</div></div></div>
+    <div class="row"><label for="to">받는 분</label><div><input id="to" placeholder="예: 김민수 대표님" maxlength="30"><div class="help" id="tohelp"></div></div></div>
     <div class="row"><label for="msg">인사 문구</label><div><textarea id="msg" maxlength="400" placeholder="비우면 카드에 맞는 기본 문구가 들어갑니다."></textarea><div class="help" id="defmsg"></div></div></div>
     <div class="row"><label>보낼 링크</label><div>
       <div class="out"><input id="link" readonly aria-label="만들어진 링크"><button class="btn pri" id="copy" type="button">복사</button><a class="btn sec" id="open" target="_blank" rel="noopener">열어 보기</a></div>
@@ -73,18 +80,23 @@ footer{text-align:center;font-size:.75rem;color:var(--sub);padding:1rem}
 })();
 (function(){
   var C=[
-    {f:'ticket',ic:'✈️',bg:'#e3e9f5',n:'2027행 탑승권',d:'2027년도 탑승하기 → 비행기가 해돋이로',m:'2026년 한 해 함께해 주셔서 진심으로 감사합니다. 2027년 정미년에도 가시는 길마다 순항하시고…'},
-    {f:'ticket-en',ic:'🌐',bg:'#e3e9f5',n:'2027행 탑승권 · 영어',d:'외국 분께. 받는 분 칸은 영문 이름(Dear ○○,)',m:'Thank you so much for being with me through 2026. May 2027 bring you clear skies on every journey…'},
+    {f:'ticket',ic:'✈️',bg:'#e3e9f5',n:'2027행 탑승권',d:'2027년도 탑승하기 → 비행기가 해돋이로',m:'2026년 한 해 함께해 주셔서 진심으로 감사합니다. 2027년 정미년에도 가시는 길마다 순항하시고…',en:{f:'ticket-en',n:'2027 Boarding Pass',d:'Board for 2027 → 비행기가 해돋이로',m:'Thank you so much for being with me through 2026. May 2027 bring you clear skies on every journey…'}},
     {f:'bok',ic:'🧧',bg:'#f8e1e1',n:'정미년 복주머니',d:'눌러서 열면 덕담 운세 뽑기',m:'새해 복 많이 받으세요! 2027년에도 웃을 일 가득하시길 바라요.'},
     {f:'scratch',ic:'✨',bg:'#f6efd6',n:'긁는 새해 카드',d:'금박을 긁으면 인사말이',m:'올 한 해 정말 고마웠어요. 2027년엔 더 많이 웃고, 더 멀리 떠나요!…'},
     {f:'sun',ic:'🌅',bg:'#fbe6d6',n:'첫 해돋이',d:'위로 밀어 해를 띄우는 격식 있는 인사',m:'지난 한 해 베풀어 주신 마음에 깊이 감사드립니다. 붉은 해처럼 힘차게 떠오르는 2027년…'}
   ];
-  var cur=0,box=document.getElementById('cards'),$=function(id){return document.getElementById(id);};
+  var cur=0,lang='ko',box=document.getElementById('cards'),$=function(id){return document.getElementById(id);};
   box.innerHTML=C.map(function(c,i){return '<button class="c" type="button" data-i="'+i+'"><span class="ic" style="background:'+c.bg+'">'+c.ic+'</span><span><b>'+c.n+'</b><small>'+c.d+'</small></span></button>';}).join('');
-  box.addEventListener('click',function(e){var b=e.target.closest('.c');if(!b)return;cur=+b.getAttribute('data-i');upd();});
+  box.addEventListener('click',function(e){var b=e.target.closest('.c');if(!b||b.disabled)return;cur=+b.getAttribute('data-i');upd();});
+  /* 영어: 지금은 탑승권만(카드 안에서도 한/EN 알약으로 바꿀 수 있음). 링크는 ticket-en → 영어 미리보기·영어로 먼저 열림 */
+  $('lang').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lang=b.getAttribute('data-l');if(lang==='en'&&!C[cur].en){for(var i=0;i<C.length;i++)if(C[i].en){cur=i;break;}}upd();});
   function upd(){
-    [].forEach.call(box.children,function(b,i){b.setAttribute('aria-pressed',i===cur);});
-    var c=C[cur];$('defmsg').textContent='기본 문구: '+c.m;
+    var en=lang==='en';
+    [].forEach.call($('lang').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===lang);});
+    [].forEach.call(box.children,function(b,i){var c=C[i],x=en&&c.en;b.setAttribute('aria-pressed',i===cur);b.disabled=en&&!c.en;b.querySelector('b').textContent=x?c.en.n:c.n;b.querySelector('small').textContent=x?c.en.d:(en?'한국어만 있어요':c.d);});
+    var c=en?C[cur].en:C[cur];$('defmsg').textContent='기본 문구: '+c.m;
+    $('to').placeholder=en?'예: Michael Chen':'예: 김민수 대표님';
+    $('tohelp').textContent=en?'카드에 「Dear ○○,」로 들어갑니다. 「Hi Sarah」처럼 Dear·Hi·Hello로 시작하면 그대로 씁니다. 비우면 「Dear Friend,」.':'카드에 「○○께」로 들어갑니다. 「사랑하는 희연에게」처럼 끝에 에게·께·한테를 쓰면 「께」를 붙이지 않습니다. 비우면 「소중한 분께」.';
     var u=new URL(c.f,location.href),to=$('to').value.trim(),m=$('msg').value.trim(),v;
     // 이름은 # 뒤에 한글 그대로(띄어쓰기는 _): # 뒤는 서버로 보내지지 않고 받는 분 휴대폰 안에서만 읽힘
     u.search='';u.hash='';v=u.href;

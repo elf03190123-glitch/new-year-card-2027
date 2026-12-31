@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -32,6 +32,10 @@ button{font-family:inherit;cursor:pointer}
 .stage.landed .sun{bottom:-6rem}
 .clouds{position:absolute;left:0;right:0;bottom:0;height:7rem;background:radial-gradient(ellipse 30% 60% at 15% 100%,rgba(255,255,255,.16),transparent 70%),radial-gradient(ellipse 35% 55% at 60% 100%,rgba(255,255,255,.12),transparent 70%),radial-gradient(ellipse 30% 60% at 95% 100%,rgba(255,255,255,.14),transparent 70%)}
 .top{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 4px;font-size:.78rem;letter-spacing:.12em;color:rgba(255,255,255,.78)}
+.lang{display:inline-flex;flex:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;overflow:hidden;background:rgba(0,0,0,.22);letter-spacing:0}
+.lang button{border:0;background:transparent;color:rgba(255,255,255,.88);font-size:.75rem;font-weight:700;min-height:1.9rem;min-width:2.7rem;padding:0 .75rem}
+.lang button+button{border-left:1px solid rgba(255,255,255,.3)}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 .wrap{position:relative;z-index:4;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 18px 30px}
 .intro{text-align:center;margin-bottom:1rem;transition:opacity .6s}
 .intro .k{font-size:.75rem;letter-spacing:.24em;color:var(--gold);font-weight:700}
@@ -96,7 +100,7 @@ button{font-family:inherit;cursor:pointer}
   <div class="sun"></div>
   <div class="clouds"></div>
 
-  <div class="top"><span>EJ2027 특별편</span></div>
+  <div class="top"><span data-t="top">EJ2027 특별편</span><div class="lang" id="lang" role="group" aria-label="언어 Language"><button type="button" data-l="ko">한</button><button type="button" data-l="en">EN</button></div></div>
 
   <svg class="trail" aria-hidden="true"><defs><linearGradient id="tg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient></defs><path fill="none" stroke="url(#tg)" stroke-width="2" stroke-linecap="round"/></svg>
   <div class="flight" aria-hidden="true"><div class="jet"><svg viewBox="0 0 64 64"><path fill="#fff" d="M60 6c-2-2-6-1-9 2L39 20 13 13l-5 5 21 11-9 10-8-2-4 4 10 5 5 10 4-4-2-8 10-9 11 21 5-5-7-26L56 15c3-3 4-7 4-9z"/></svg></div></div>
@@ -104,53 +108,68 @@ button{font-family:inherit;cursor:pointer}
   <main class="wrap">
     <div class="intro">
       <div class="k">BOARDING PASS</div>
-      <h1>2027행 특별편<br>탑승권이 도착했습니다</h1>
+      <h1 data-t="h1">2027행 특별편<br>탑승권이 도착했습니다</h1>
     </div>
 
     <div class="ticket" id="ticket">
       <div class="main">
-        <div class="hd"><span class="air">✈ HAPPY NEW YEAR AIR</span><span>탑승권</span></div>
+        <div class="hd"><span class="air">✈ HAPPY NEW YEAR AIR</span><span data-t="hd">탑승권</span></div>
         <div class="route">
-          <div><b>2026</b><small>고마웠던 한 해</small></div>
+          <div><b>2026</b><small data-t="y1">고마웠던 한 해</small></div>
           <div class="mid"><div class="line"><svg viewBox="0 0 64 64"><path fill="#b3262b" d="M60 6c-2-2-6-1-9 2L39 20 13 13l-5 5 21 11-9 10-8-2-4 4 10 5 5 10 4-4-2-8 10-9 11 21 5-5-7-26L56 15c3-3 4-7 4-9z" transform="rotate(45 32 32)"/></svg></div>NON-STOP</div>
-          <div class="r"><b>2027</b><small>새로운 출발</small></div>
+          <div class="r"><b>2027</b><small data-t="y2">새로운 출발</small></div>
         </div>
         <div class="grid">
-          <div class="f w3"><span>탑승객 PASSENGER</span><b data-to>소중한 분</b></div>
-          <div class="f"><span>편명 FLIGHT</span><b>EJ 2027</b></div>
-          <div class="f"><span>날짜 DATE</span><b>31 DEC</b></div>
-          <div class="f"><span>출발 DEPART</span><b>23:59</b></div>
-          <div class="f"><span>게이트 GATE</span><b>희망 1</b></div>
-          <div class="f"><span>좌석 SEAT</span><b>1A</b></div>
-          <div class="f"><span>등급 CLASS</span><b>행운석</b></div>
+          <div class="f w3"><span data-t="lp">탑승객 PASSENGER</span><b data-to>소중한 분</b></div>
+          <div class="f"><span data-t="lf">편명 FLIGHT</span><b>EJ 2027</b></div>
+          <div class="f"><span data-t="ld">날짜 DATE</span><b>31 DEC</b></div>
+          <div class="f"><span data-t="ldp">출발 DEPART</span><b>23:59</b></div>
+          <div class="f"><span data-t="lg">게이트 GATE</span><b data-t="vg">희망 1</b></div>
+          <div class="f"><span data-t="ls">좌석 SEAT</span><b>1A</b></div>
+          <div class="f"><span data-t="lc">등급 CLASS</span><b data-t="vc">행운석</b></div>
         </div>
       </div>
       <div class="stub">
         <div class="bar" id="bar" aria-hidden="true"></div>
-        <div class="stubrow"><span>탑승 순서 <b>가장 먼저</b></span><span>도착 <b>01 JAN 00:00</b></span></div>
-        <button class="go" id="go" type="button">2027년도 탑승하기 ✈</button>
-        <div class="hint">버튼을 누르면 2027년으로 출발합니다</div>
+        <div class="stubrow"><span data-t="s1">탑승 순서 <b>가장 먼저</b></span><span data-t="s2">도착 <b>01 JAN 00:00</b></span></div>
+        <button class="go" id="go" type="button" data-t="go">2027년도 탑승하기 ✈</button>
+        <div class="hint" data-t="hint">버튼을 누르면 2027년으로 출발합니다</div>
       </div>
     </div>
 
     <section class="msg" id="msg" aria-live="polite">
-      <span class="status">✔ 착륙 완료 · 2027.01.01 00:00 도착</span>
-      <p class="to"><span data-to>소중한 분</span>께</p>
-      <h2>새해 복 많이 받으세요</h2>
-      <p class="body" data-msg>2026년 한 해 함께해 주셔서<br>진심으로 감사합니다.<br>2027년 정미년에도 가시는 길마다<br>순항하시고, 건강과 행복이<br>늘 함께하시길 바랍니다.</p>
-      <p class="sign">박은정 드림</p>
-      <button class="again" id="again" type="button">↺ 처음부터 다시 보기</button>
+      <span class="status" data-t="st">✔ 착륙 완료 · 2027.01.01 00:00 도착</span>
+      <p class="to" id="toline">소중한 분께</p>
+      <h2 data-t="h2">새해 복 많이 받으세요</h2>
+      <p class="body" data-msg data-t="body">2026년 한 해 함께해 주셔서<br>진심으로 감사합니다.<br>2027년 정미년에도 가시는 길마다<br>순항하시고, 건강과 행복이<br>늘 함께하시길 바랍니다.</p>
+      <p class="sign" data-t="sign">박은정 드림</p>
+      <button class="again" id="again" type="button" data-t="again">↺ 처음부터 다시 보기</button>
     </section>
   </main>
-  <div class="foot">HAPPY NEW YEAR 2027 · 박은정 드림</div>
+  <div class="foot" data-t="foot">HAPPY NEW YEAR 2027 · 박은정 드림</div>
 </div>
 
 <script>
-/* 공통: 받는 분 이름(?to=)·문구(?msg=) */
+/* 받는 분 이름(#이름_직함 또는 #to=..&msg=..) + 한/EN 언어. 기본 언어 = <html data-lang>(ticket-en.html은 en, scripts/build_ticket_en.py가 만듦) */
 (function(){
-  var q=(function(){var r=location.hash.slice(1),d=r;try{d=decodeURIComponent(r)}catch(e){}if(!d)return new URLSearchParams(location.search);if(d.indexOf('=')>=0)return new URLSearchParams(r);var p=d.split('/'),q=new URLSearchParams();q.set('to',p[0].replace(/_/g,' '));if(p[1])q.set('s',p[1].replace(/_/g,' '));return q})(),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
-  if(to){var sf=/(께|에게|한테)$/.test(to);document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=to;var n=e.nextSibling;if(sf&&n&&n.nodeType==3&&n.data.charAt(0)=='께')n.data=n.data.slice(1);});document.title=to+(sf?'':'께')+' · '+document.title;}
+  var q=(function(){var r=location.hash.slice(1),d=r;try{d=decodeURIComponent(r)}catch(e){}if(!d)return new URLSearchParams(location.search);if(d.indexOf('=')>=0)return new URLSearchParams(r);var q=new URLSearchParams();q.set('to',d.split('/')[0].replace(/_/g,' '));return q})(),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
+  /* 한국어: 「○○께」, 에게·께·한테로 끝나면 께 안 붙임. 영어: 「Dear ○○,」, Dear·Hi·Hello·To로 시작하면 그대로, 탑승객 칸엔 이름만 */
+  var sf=/(께|에게|한테)$/.test(to),pre=/^(dear|hi|hello|to)\s+/i,g=pre.test(to)?to.replace(/[,!.]\s*$/,''):'Dear '+to,nm=to.replace(pre,'').replace(/[,!.]\s*$/,'');
+  var TT={ko:'2027행 탑승권 · 새해 인사',en:'Boarding Pass to 2027 · New Year Greetings'};
+  var EN={top:'EJ2027 SPECIAL FLIGHT',h1:'Your boarding pass<br>to 2027 has arrived',hd:'BOARDING PASS',y1:'A year of thanks',y2:'A fresh start',lp:'PASSENGER',lf:'FLIGHT',ld:'DATE',ldp:'DEPART',lg:'GATE',vg:'HOPE 1',ls:'SEAT',lc:'CLASS',vc:'Fortune',s1:'BOARDING <b>Priority</b>',s2:'ARRIVES <b>01 JAN 00:00</b>',go:'Board for 2027 ✈',hint:'Tap the button to depart for 2027',st:'✔ Landed · 01 JAN 2027 00:00',h2:'Happy New Year',body:'Thank you so much for being with me through 2026.<br>May 2027 bring you clear skies on every journey, with health and happiness always on board.',sign:'Warm wishes,<br>EJ',again:'↺ Watch again',foot:'HAPPY NEW YEAR 2027 · EJ'};
+  var T=[].slice.call(document.querySelectorAll('[data-t]')),pax=document.querySelector('[data-to]'),tl=document.getElementById('toline'),lb=document.getElementById('lang');
+  T.forEach(function(e){e._ko=e.innerHTML;});
   if(msg)document.querySelectorAll('[data-msg]').forEach(function(e){e.textContent=msg;e.style.whiteSpace='pre-line';});
+  function set(l){
+    document.documentElement.lang=l;
+    T.forEach(function(e){var k=e.getAttribute('data-t');if(k==='body'&&msg)return;e.innerHTML=l==='en'?EN[k]:e._ko;});
+    if(l==='en'){pax.textContent=to?nm:'Valued Guest';tl.textContent=(to?g:'Dear Friend')+',';}
+    else{pax.textContent=to||'소중한 분';tl.textContent=to?to+(sf?'':'께'):'소중한 분께';}
+    document.title=(to?(l==='en'?g:to+(sf?'':'께'))+' · ':'')+TT[l];
+    [].forEach.call(lb.children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l);});
+  }
+  lb.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.getAttribute('data-l'));});
+  set(document.documentElement.getAttribute('data-lang')==='en'?'en':'ko');
 })();
 
 (function(){

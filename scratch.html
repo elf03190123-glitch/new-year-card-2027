@@ -83,7 +83,7 @@ canvas.gone{opacity:0;pointer-events:none}
 <script>
 (function(){
   var q=(function(){var r=location.hash.slice(1),d=r;try{d=decodeURIComponent(r)}catch(e){}if(!d)return new URLSearchParams(location.search);if(d.indexOf('=')>=0)return new URLSearchParams(r);var p=d.split('/'),q=new URLSearchParams();q.set('to',p[0].replace(/_/g,' '));if(p[1])q.set('s',p[1].replace(/_/g,' '));return q})(),to=(q.get('to')||'').trim().slice(0,30),msg=(q.get('msg')||'').trim().slice(0,400);
-  if(to){document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=to;});document.title=to+'께 · '+document.title;}
+  if(to){var sf=/(께|에게|한테)$/.test(to);document.querySelectorAll('[data-to]').forEach(function(e){e.textContent=to;var n=e.nextSibling;if(sf&&n&&n.nodeType==3&&n.data.charAt(0)=='께')n.data=n.data.slice(1);});document.title=to+(sf?'':'께')+' · '+document.title;}
   if(msg)document.querySelectorAll('[data-msg]').forEach(function(e){e.textContent=msg;e.style.whiteSpace='pre-line';});
 })();
 
